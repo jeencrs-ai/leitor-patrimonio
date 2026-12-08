@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b38">
+  <title>Nova coleta patrimonial</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/html5-qrcode"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <a class="voltar" href="../index.html" aria-label="Voltar ao controle patrimonial">←</a>
+      <div>
+        <small>COLETA INDEPENDENTE</small>
+        <h1>Nova coleta</h1>
+      </div>
+    </header>
+
+    <section id="coleta" class="tela">
+      <form id="formColeta" novalidate>
+        <div class="campo">
+          <label for="setor">Setor / Departamento</label>
+          <input id="setor" list="setores" autocomplete="off" required placeholder="Ex.: Financeiro">
+          <datalist id="setores"></datalist>
+          <small class="ajuda">Informe uma vez; os patrimônios lidos ficam neste setor.</small>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição do grupo</label>
+          <input id="descricao" autocomplete="off" required placeholder="Ex.: Monitor">
+          <small class="ajuda">Digite uma vez. Depois leia vários patrimônios para este grupo.</small>
+        </div>
+
+        <div class="campo patrimonio">
+          <label for="patrimonio">Patrimônio</label>
+          <div class="linha-patrimonio">
+            <input id="patrimonio" autocomplete="off" required enterkeyhint="done" inputmode="text" placeholder="Bipe ou digite a plaqueta">
+            <button id="abrirCamera" type="button" class="camera" aria-label="Ler patrimônio pela câmera">📷</button>
+          </div>
+          <p id="validacaoPatrimonio" class="validacao" role="status" aria-live="polite"></p>
+        </div>
+        <button id="salvar" class="primario" type="submit" hidden>Salvar patrimônio</button>
+      </form>
+    </section>
+
+    <section class="consulta">
+      <div class="titulo-consulta">
+        <h2>Itens coletados</h2>
+        <button id="mostrarTodos" type="button" class="texto">Ver todos</button>
+      </div>
+      <label for="busca">Buscar setor, patrimônio ou descrição</label>
+      <input id="busca" autocomplete="off" placeholder="Digite para buscar">
+      <div id="resumo" class="resumo"></div>
+      <div id="lista" class="lista"></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <footer class="compartilhar-fixo">
+      <a id="abrirResumo" class="botao-resumo" href="resumo.html" aria-disabled="true">
+        Abrir resumo por setor
+        <small id="totalResumo">Nenhum patrimônio salvo</small>
+      </a>
+    </footer>
+  </main>
+
+  <dialog id="cameraDialog" aria-labelledby="cameraTitulo">
+    <div class="cameraCabecalho">
+      <h2 id="cameraTitulo">Ler patrimônio</h2>
+      <button id="fecharCamera" type="button" class="texto">Fechar ×</button>
+    </div>
+    <label for="codigoManual">Código digitado ou corrigido</label>
+    <input id="codigoManual" autocomplete="off" enterkeyhint="done" placeholder="Digite o patrimônio">
+    <button id="usarCodigoManual" type="button" class="primario">Usar este código</button>
+    <div id="reader"></div>
+    <p id="cameraStatus" class="status"></p>
+  </dialog>
+
+  <dialog id="duplicidadeDialog" role="alertdialog" aria-labelledby="duplicidadeTitulo">
+    <h2 id="duplicidadeTitulo">Patrimônio já existente</h2>
+    <p id="duplicidadeMensagem"></p>
+    <p>A coleta pode continuar somente se você confirmar que este mesmo patrimônio está sendo reclassificado ou contado novamente.</p>
+    <button id="cancelarDuplicidade" type="button" class="botao-secundario">Cancelar</button>
+    <button id="confirmarDuplicidade" type="button" class="primario">Confirmar e salvar</button>
+  </dialog>
+</body>
+</html>

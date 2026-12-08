@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b38">
+  <title>Resumo por setor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="resumo.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <a class="voltar" href="index.html" aria-label="Voltar à coleta">←</a>
+      <h1>Resumo por setor</h1>
+    </header>
+
+    <section aria-labelledby="tituloConteudoResumo">
+      <h2 id="tituloConteudoResumo">Conteúdo da coleta</h2>
+      <div class="campo">
+        <label for="setorResumo">Setor / Departamento</label>
+        <select id="setorResumo">
+          <option value="">Todos os setores</option>
+        </select>
+      </div>
+      <p id="contagemResumo" class="resumo" role="status" aria-live="polite"></p>
+      <label for="textoResumo">Resumo pronto para copiar e colar no WhatsApp</label>
+      <textarea id="textoResumo" class="texto-resumo" rows="14" readonly></textarea>
+      <button id="copiarResumo" class="primario" type="button" disabled>Copiar resumo</button>
+      <p id="statusResumo" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
