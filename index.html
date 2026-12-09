@@ -30,7 +30,8 @@
 
         <div class="campo">
           <label for="descricao">Descrição do grupo</label>
-          <input id="descricao" autocomplete="off" required placeholder="Ex.: Monitor">
+          <input id="descricao" list="descricoes" autocomplete="off" required placeholder="Escolha ou digite uma categoria">
+          <datalist id="descricoes"></datalist>
           <small class="ajuda">Digite uma vez. Depois leia vários patrimônios para este grupo.</small>
         </div>
 

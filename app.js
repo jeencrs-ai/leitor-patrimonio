@@ -60,6 +60,10 @@
     const setores = [...new Set(itens.map(item => String(item.setor || '').trim()).filter(Boolean))]
       .sort((a, b) => a.localeCompare(b, 'pt-BR'));
     $('setores').replaceChildren(...setores.map(setor => new Option(setor, setor)));
+
+    const descricoes = [...new Set(itens.map(item => String(item.descricao || '').trim()).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    $('descricoes').replaceChildren(...descricoes.map(descricao => new Option(descricao, descricao)));
   }
 
   function atualizarPatrimoniosExistentes() {
