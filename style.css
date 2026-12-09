@@ -163,6 +163,8 @@ button { cursor: pointer; }
 }
 
 .status { min-height: 20px; margin: 10px 0 0; color: #123b38; }
+.status-camera { padding: 10px 12px; border-radius: 10px; background: #f1f5f4; }
+.status-camera.leitura-ok { background: #e2f4e9; color: #176b48; font-weight: 800; }
 
 dialog { width: min(92%, 560px); border: 0; border-radius: 16px; padding: 16px; }
 dialog::backdrop { background: rgba(15, 23, 42, .72); }

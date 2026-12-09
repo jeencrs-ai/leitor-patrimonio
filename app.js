@@ -176,8 +176,13 @@
 
     ultimoCodigoEscaneado = limpo;
     $('patrimonio').value = limpo;
+    $('cameraStatus').textContent = `✓ Leitura realizada: ${limpo}. Salvando patrimônio…`;
+    $('cameraStatus').classList.add('leitura-ok');
     validarPatrimonio();
     await salvar();
+    if (existentes.has(normalizar(limpo))) {
+      $('cameraStatus').textContent = `✓ Código lido: ${limpo}. Confira o registro na lista de itens coletados.`;
+    }
   }
 
   function renderLista() {
@@ -386,7 +391,8 @@
     $('codigoManual').value = $('patrimonio').value;
     ultimoCodigoEscaneado = '';
     dialog.showModal();
-    $('cameraStatus').textContent = 'A câmera precisa de HTTPS ou localhost.';
+    $('cameraStatus').textContent = 'Aponte a câmera para a etiqueta do patrimônio.';
+    $('cameraStatus').classList.remove('leitura-ok');
 
     if (!window.Html5Qrcode) {
       $('cameraStatus').textContent = 'Câmera indisponível. Use o campo de patrimônio.';
