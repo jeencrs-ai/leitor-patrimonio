@@ -390,6 +390,40 @@
     $('abrirResumo').setAttribute('aria-disabled', String(itens.length === 0));
   }
 
+  function exportarExcel() {
+    if (!itens.length) {
+      $('status').textContent = 'Ainda não há patrimônios para exportar.';
+      return;
+    }
+
+    const escapar = valor => `"${String(valor ?? '').replace(/"/g, '""')}"`;
+    const linhas = [
+      ['Setor', 'Categoria', 'Patrimônio', 'Data do lançamento'],
+      ...itens
+        .slice()
+        .sort((a, b) => (a.setor || '').localeCompare(b.setor || '', 'pt-BR') ||
+          (a.descricao || '').localeCompare(b.descricao || '', 'pt-BR') ||
+          (a.patrimonio || '').localeCompare(b.patrimonio || '', 'pt-BR'))
+        .map(item => [
+          item.setor,
+          item.descricao,
+          item.patrimonio,
+          item.coletadoEm ? new Date(item.coletadoEm).toLocaleString('pt-BR') : ''
+        ])
+    ];
+    const csv = '\uFEFF' + linhas.map(linha => linha.map(escapar).join(';')).join('\r\n');
+    const arquivo = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(arquivo);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `lista-patrimonios-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    $('status').textContent = `Lista exportada com ${itens.length} patrimônio(s). Abra o arquivo no Excel.`;
+  }
+
   async function abrirCamera() {
     const dialog = $('cameraDialog');
     $('codigoManual').value = $('patrimonio').value;
@@ -469,6 +503,7 @@
         $('busca').value = '';
         renderLista();
       });
+      $('exportarExcel').addEventListener('click', exportarExcel);
       $('abrirCamera').addEventListener('click', abrirCamera);
       $('fecharCamera').addEventListener('click', fecharCamera);
       $('usarCodigoManual').addEventListener('click', usarCodigoManual);
