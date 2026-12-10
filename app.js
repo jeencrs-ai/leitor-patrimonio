@@ -11,6 +11,7 @@
   let ultimoCodigoEscaneado = '';
   let salvando = false;
   let editandoId = null;
+  let mostrarTodosSetores = false;
 
   const $ = id => document.getElementById(id);
   const normalizar = valor => String(valor || '')
@@ -204,9 +205,16 @@
       setor.grupos.get(chaveDescricao).itens.push(item);
     });
 
+    // Os itens estão ordenados do mais recente para o mais antigo; o primeiro
+    // setor encontrado é o último que recebeu uma coleta.
+    const setorMaisRecente = setores.size ? setores.values().next().value.nome : null;
+    $('mostrarTodos').textContent = mostrarTodosSetores ? 'Mostrar só o último' : 'Ver outros setores';
+    $('mostrarTodos').hidden = setores.size < 2;
+
     $('lista').replaceChildren();
     let totalEncontrado = 0;
     [...setores.values()].forEach(setor => {
+      if (!mostrarTodosSetores && !termo && normalizar(setor.nome) !== normalizar(setorMaisRecente)) return;
       const setorEncontrado = !termo || normalizar(setor.nome).includes(termo);
       const gruposVisiveis = [];
       let totalSetor = 0;
@@ -500,7 +508,7 @@
       });
       $('busca').addEventListener('input', renderLista);
       $('mostrarTodos').addEventListener('click', () => {
-        $('busca').value = '';
+        mostrarTodosSetores = !mostrarTodosSetores;
         renderLista();
       });
       $('exportarExcel').addEventListener('click', exportarExcel);
